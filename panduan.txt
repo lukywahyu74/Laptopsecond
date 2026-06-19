@@ -1,0 +1,330 @@
+================================================================================
+                    PANDUAN MENGEDIT BADGE DAN TOMBOL TERJUAL
+                         Laptop Second Shop Website
+================================================================================
+
+📌 RINGKASAN CEPAT:
+- Badge (NET/NEGO/SOLDE) berada di properti "badge" setiap produk
+- Tombol Terjual ditampilkan otomatis saat badge diubah menjadi "SOLD"
+- Semua perubahan dilakukan di file: script.js
+
+================================================================================
+BAGIAN 1: MENGGANTI BADGE (NET / NEGO / SOLDE / BEST DEAL / SOLD)
+================================================================================
+
+LOKASI: File script.js, di dalam array PRODUCTS (baris ~15-260)
+
+Struktur Produk:
+    {
+        id: 1,
+        name: "Nama Laptop",
+        ...
+        badge: "NET",    ← GANTI INI
+        ...
+    }
+
+JENIS BADGE YANG TERSEDIA:
+├─ "NET" 
+│  └─ Tampilan: Badge abu-abu (Nett/Tidak ada nego)
+│
+├─ "NEGO" 
+│  └─ Tampilan: Badge kuning/oranye (Bisa dinegosiasikan)
+│
+├─ "SOLDE" 
+│  └─ Tampilan: Badge merah/pink (Diskon besar)
+│  └─ CATATAN: Gunakan "SOLDE" bukan "SALE" atau "DISCOUNT"
+│
+├─ "BEST DEAL" 
+│  └─ Tampilan: Badge hijau (Penawaran terbaik)
+│
+└─ "SOLD"
+   └─ Tampilan: Badge merah/coklat + Tombol "Terjual" (BUKAN "Beli")
+   └─ CATATAN: Saat badge = "SOLD", tombol "Beli" berubah otomatis jadi "Terjual"
+
+CARA MENGGANTI BADGE:
+
+LANGKAH 1: Buka file script.js
+LANGKAH 2: Cari produk yang ingin diubah (cari nama laptopnya)
+LANGKAH 3: Temukan baris dengan badge: "..."
+LANGKAH 4: Ganti nilai badge dengan salah satu pilihan di atas
+LANGKAH 5: Simpan file (Ctrl+S)
+
+CONTOH PERUBAHAN:
+
+SEBELUM:
+    {
+        id: 1,
+        name: "Lenovo ThinkPad X1 Carbon Gen 8",
+        badge: "BEST DEAL",
+        ...
+    }
+
+SESUDAH (mengubah ke NEGO):
+    {
+        id: 1,
+        name: "Lenovo ThinkPad X1 Carbon Gen 8",
+        badge: "NEGO",
+        ...
+    }
+
+SESUDAH (mengubah ke SOLDE):
+    {
+        id: 1,
+        name: "Lenovo ThinkPad X1 Carbon Gen 8",
+        badge: "SOLDE",
+        ...
+    }
+
+================================================================================
+BAGIAN 2: MENGGANTI TOMBOL MENJADI "TERJUAL"
+================================================================================
+
+PENTING: Tombol "Terjual" ditampilkan OTOMATIS ketika badge diubah menjadi "SOLD"
+
+TIDAK PERLU mengubah apapun di HTML atau CSS, hanya ubah badge ke "SOLD"
+
+CARA MENGUBAH TOMBOL "BELI" MENJADI "TERJUAL":
+
+LANGKAH 1: Buka file script.js
+LANGKAH 2: Cari produk yang ingin ditandai terjual
+LANGKAH 3: Ubah badge produk menjadi "SOLD"
+LANGKAH 4: Simpan file
+
+CONTOH:
+
+SEBELUM (Tombol: Beli):
+    {
+        id: 5,
+        name: "HP Pavilion Gaming 15",
+        badge: "BEST DEAL",
+        ...
+    }
+
+SESUDAH (Tombol: Terjual):
+    {
+        id: 5,
+        name: "HP Pavilion Gaming 15",
+        badge: "SOLD",
+        ...
+    }
+
+HASIL PERUBAHAN:
+✓ Badge akan berubah warna menjadi merah/coklat
+✓ Tombol "Beli" akan berubah menjadi "Terjual"
+✓ Tombol akan menjadi tidak aktif (disabled/abu-abu)
+✓ Tautan WhatsApp akan hilang (tidak bisa diklik)
+
+================================================================================
+BAGIAN 3: TAMPILAN BADGE & TOMBOL DI WEBSITE
+================================================================================
+
+Setiap kartu produk menampilkan:
+
+┌─────────────────────────┐
+│ [BADGE: NET/NEGO/SOLDE] │  ← Badge Status
+│                         │
+│   [Foto Laptop]         │  ← Slider Gambar
+│   [← Foto ←]            │
+│   [Dot Navigation]      │
+│                         │
+│ Nama Laptop             │
+│ Spesifikasi...          │
+│ Harga Original - Harga  │
+│                         │
+│ [DETAIL] [BELI]         │  ← Tombol Aksi
+│                         │
+└─────────────────────────┘
+
+TOMBOL AKSI (Card-actions):
+- Kolom 1: Tombol "DETAIL" (selalu ada, tidak berubah)
+- Kolom 2: Tombol "BELI" (berubah ke "TERJUAL" saat badge = SOLD)
+
+================================================================================
+BAGIAN 4: STYLING & WARNA BADGE
+================================================================================
+
+WARNA BADGE OTOMATIS BERDASARKAN CLASS:
+
+Badge CSS Classes (di style.css):
+├─ .badge-net      → Warna Abu-abu (badge-status.net)
+├─ .badge-nego     → Warna Kuning/Oranye (badge-status.nego)
+├─ .badge-solde    → Warna Merah/Pink (badge-status.solde)
+├─ .badge-best-deal → Warna Hijau (badge-status.best-deal)
+└─ .badge-sold     → Warna Merah Gelap (badge-status.sold)
+
+CATATAN: Class otomatis dihasilkan dari badge text dengan:
+- Mengubah ke lowercase
+- Mengganti spasi dengan "-" (contoh: "BEST DEAL" → "best-deal")
+
+================================================================================
+BAGIAN 5: KODE STYLING BADGE (REFERENSI)
+================================================================================
+
+Di file style.css, badge memiliki styling seperti:
+
+.badge-status {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    z-index: 10;
+}
+
+.badge-status.net {
+    background-color: #d1d5db;  /* Abu-abu */
+    color: #374151;
+}
+
+.badge-status.nego {
+    background-color: #fbbf24;  /* Kuning */
+    color: #92400e;
+}
+
+.badge-status.solde {
+    background-color: #f87171;  /* Merah Muda */
+    color: #fff;
+}
+
+.badge-status.best-deal {
+    background-color: #4ade80;  /* Hijau */
+    color: #166534;
+}
+
+.badge-status.sold {
+    background-color: #7c3aed;  /* Ungu */
+    color: #fff;
+}
+
+================================================================================
+BAGIAN 6: KODE LOGIKA TOMBOL TERJUAL (REFERENSI)
+================================================================================
+
+Di file script.js, tombol otomatis diubah dengan kode:
+
+    const isSold = product.badge.toUpperCase() === "SOLD";
+    
+    ...
+    
+    ${isSold 
+        ? `<button class="btn btn-whatsapp" disabled>
+            <i class="fa-solid fa-ban"></i> Terjual
+           </button>`
+        : `<a href="${waLink}" target="_blank" class="btn btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> Beli
+           </a>`
+    }
+
+PENJELASAN:
+- Jika badge = "SOLD" → isSold = true
+- Jika isSold = true → tampilkan tombol "Terjual" (disabled)
+- Jika isSold = false → tampilkan tombol "Beli" (dengan link WhatsApp)
+
+================================================================================
+BAGIAN 7: CHECKLIST PERUBAHAN
+================================================================================
+
+Ketika melakukan perubahan, pastikan:
+
+✓ Nama produk tetap sama (jangan diubah)
+✓ Hanya ubah nilai di dalam tanda kutip badge: "..."
+✓ Gunakan huruf besar (NET, NEGO, SOLDE, BEST DEAL, SOLD)
+✓ Jangan tambah spasi atau karakter ekstra
+✓ Simpan file setelah mengubah
+✓ Refresh halaman website untuk melihat perubahan
+
+JANGAN LAKUKAN:
+✗ Mengubah struktur produk (id, name, processor, dll)
+✗ Mengubah nama badge (misal: "Sale" bukan "SOLDE")
+✗ Menambah badge baru yang tidak terdaftar
+✗ Mengganti font atau warna badge di HTML
+
+================================================================================
+BAGIAN 8: DAFTAR 10 PRODUK DAN BADGE SAAT INI
+================================================================================
+
+No. | Nama Laptop                        | Badge Saat Ini | Line
+────┼────────────────────────────────────┼────────────────┼─────
+ 1  | Lenovo ThinkPad X1 Carbon Gen 8    | BEST DEAL      | ~40
+ 2  | ASUS ROG Zephyrus G14 GA401        | NEGO           | ~64
+ 3  | Dell XPS 13 9300 Premium           | NET            | ~88
+ 4  | Lenovo Legion 5 Gaming AMD         | NEGO           | ~112
+ 5  | HP Pavilion Gaming 15              | SOLD           | ~136
+ 6  | Acer Swift 3 Ryzen 5 Thin          | NET            | ~160
+ 7  | ASUS ZenBook 14 UX425              | BEST DEAL      | ~184
+ 8  | HP EliteBook 840 G7 Business       | NEGO           | ~208
+ 9  | ASUS VivoBook 14 Ryzen 5           | NEGO           | ~232
+10  | Acer Aspire 5 Slim Ryzen 3         | NET            | ~256
+
+================================================================================
+BAGIAN 9: TIPS TAMBAHAN
+================================================================================
+
+TIP 1: Mencari Produk dengan Cepat
+- Tekan Ctrl+F di VS Code
+- Ketik nama laptop
+- Badge akan langsung terlihat
+
+TIP 2: Melakukan Banyak Perubahan
+- Edit satu produk, simpan, cek website
+- Edit produk berikutnya, simpan lagi
+- Jangan ubah semua sekaligus untuk menghindari kesalahan
+
+TIP 3: Mengubah Kembali ke "BELI"
+- Ubah badge dari "SOLD" ke badge lain (NET, NEGO, SOLDE, BEST DEAL)
+- Tombol otomatis berubah kembali menjadi "Beli" dengan link WhatsApp
+
+TIP 4: Kombinasi Badge yang Disarankan
+- BEST DEAL: Untuk penawaran termurah
+- NEGO: Untuk produk yang bisa dikurangi harganya
+- NET: Untuk harga fixed tanpa nego
+- SOLDE: Untuk diskon khusus periode tertentu
+- SOLD: Hanya untuk produk yang sudah terjual
+
+================================================================================
+BAGIAN 10: TROUBLESHOOTING
+================================================================================
+
+MASALAH 1: Badge tidak berubah setelah simpan
+SOLUSI:
+- Refresh halaman website (F5)
+- Clear cache browser (Ctrl+Shift+Delete)
+- Pastikan file sudah tersimpan (lihat tanda bintang di tab VS Code)
+
+MASALAH 2: Tombol masih "Beli" padahal badge sudah "SOLD"
+SOLUSI:
+- Refresh halaman website
+- Periksa lagi badge, pastikan benar-benar "SOLD" (case-sensitive)
+- Pastikan tidak ada spasi tambahan
+
+MASALAH 3: Badge tidak berwarna atau tidak tampil
+SOLUSI:
+- Periksa spelling badge (harus persis: NET, NEGO, SOLDE, BEST DEAL, SOLD)
+- Jangan gunakan spasi berlebih di awal/akhir
+- Simpan file dan refresh
+
+MASALAH 4: Hanya beberapa perubahan yang terlihat
+SOLUSI:
+- Pastikan Anda mengedit file yang benar (script.js)
+- Periksa nomor baris di tabel Bagian 8
+- Pastikan perubahan di dalam array PRODUCTS
+
+================================================================================
+PERLU BANTUAN?
+================================================================================
+
+Jika mengalami masalah:
+1. Periksa kembali panduan ini (Bagian 9 & 10)
+2. Lihat contoh perubahan di Bagian 1 dan 2
+3. Gunakan Ctrl+F untuk mencari produk dengan cepat
+4. Refresh website setelah setiap perubahan
+
+Semoga panduan ini membantu! Selamat mengupdate produk Anda! 🚀
+
+================================================================================
+                            Versi: 1.0
+                      Last Updated: 2026-06-11
+================================================================================

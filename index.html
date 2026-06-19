@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Laptop Second Store - Temukan laptop second berkualitas terbaik dengan kondisi terawat, spesifikasi jelas, garansi resmi toko, dan harga terjangkau."
+    />
+    <meta name="author" content="Laptop Second Store" />
+    <title>
+      Laptop Second Store - Laptop Bekas Berkualitas Harga Terjangkau
+    </title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loader-content">
+        <div class="loader-logo">
+          <span class="logo-white">Laptop</span
+          ><span class="logo-orange">Second</span
+          ><span class="logo-dot">.</span>
+        </div>
+        <div class="loader-spinner"></div>
+        <p class="loader-text">Memuat Koleksi Laptop Terbaik...</p>
+      </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+      <div class="container navbar-container">
+        <a href="#" class="logo" id="nav-logo">
+          Laptop<span class="accent">Second</span><span class="dot">.</span>
+        </a>
+        <nav class="nav-menu">
+          <a href="#hero" class="nav-link active">Home</a>
+          <a href="#gallery-hero" class="nav-link">Galeri</a>
+          <a href="#products-section" class="nav-link">Produk</a>
+          <a href="#features-section" class="nav-link">Keunggulan</a>
+          <a href="#testimonials-section" class="nav-link">Testimoni</a>
+        </nav>
+        <div class="nav-cta">
+          <a
+            href="https://wa.me/6281358124491"
+            target="_blank"
+            class="btn btn-primary btn-sm btn-nav-wa"
+          >
+            <i class="fab fa-whatsapp"></i> Hubungi Kami
+          </a>
+        </div>
+        <button
+          class="mobile-toggle"
+          aria-label="Toggle Menu"
+          id="mobile-menu-toggle"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="hero" class="hero-section">
+        <div class="hero-bg-overlay"></div>
+        <div class="container hero-container">
+          <div class="hero-content">
+            <h1 class="hero-title animate-fade-in-up">
+              Laptop Second <span class="text-gradient">Berkualitas</span> Harga
+              Terjangkau
+            </h1>
+            <div class="hero-subtitle">
+              <span id="typing-text"></span><span class="cursor">|</span>
+            </div>
+            <div class="hero-buttons">
+              <a href="#products-section" class="btn btn-primary btn-lg">
+                <i class="fa-solid fa-laptop"></i> Lihat Produk
+              </a>
+              <a
+                href="https://wa.me/6281358124491"
+                target="_blank"
+                class="btn btn-outline btn-lg"
+                id="hero-wa-btn"
+              >
+                <i class="fab fa-whatsapp"></i> Hubungi Penjual
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Hero Section -->
+      <section id="gallery-hero" class="gallery-hero-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <h2 class="section-title">Showcase Galeri Kami</h2>
+            <p class="section-subtitle">
+              Beberapa koleksi laptop second terawat dan siap pakai
+            </p>
+          </div>
+          <div class="gallery-grid">
+            <!-- 4 image gallery slots that can be replaced by user -->
+            <div class="gallery-item">
+              <img
+                src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=800"
+                alt="Premium Laptop Showcase 1"
+                loading="lazy"
+              />
+              <div class="gallery-overlay">
+                <h4>Ultra Slim Laptop</h4>
+                <p>Desain Elegan & Tipis</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&q=80&w=800"
+                alt="Gaming Laptop Showcase 2"
+                loading="lazy"
+              />
+              <div class="gallery-overlay">
+                <h4>Gaming Performance</h4>
+                <p>Performa Tinggi & Grafis Tangguh</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80&w=800"
+                alt="Business Laptop Showcase 3"
+                loading="lazy"
+              />
+              <div class="gallery-overlay">
+                <h4>Business Class</h4>
+                <p>Daya Tahan Baterai & Keamanan</p>
+              </div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&q=80&w=800"
+                alt="Workspace Laptop Showcase 4"
+                loading="lazy"
+              />
+              <div class="gallery-overlay">
+                <h4>Student & Daily Use</h4>
+                <p>Produktif Setiap Hari</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Section -->
+      <section id="products-section" class="products-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <h2 class="section-title">Produk Laptop Second</h2>
+            <p class="section-subtitle">
+              Pilih spesifikasi yang paling cocok dengan kebutuhan produktivitas
+              Anda
+            </p>
+          </div>
+
+          <!-- Search and Filter Controls -->
+          <div class="filter-wrapper">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Cari nama laptop, prosesor, atau RAM..."
+              />
+            </div>
+            <div class="filter-categories" id="filter-tabs">
+              <button class="filter-btn active" data-filter="all">Semua</button>
+              <button class="filter-btn" data-filter="Intel">Intel</button>
+              <button class="filter-btn" data-filter="AMD">AMD</button>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div class="products-grid" id="product-container">
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Keunggulan Section -->
+      <section id="features-section" class="features-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <h2 class="section-title">Kenapa Membeli di Toko Kami?</h2>
+            <p class="section-subtitle">
+              Kami menjamin kepuasan Anda melalui layanan premium yang dapat
+              dipercaya
+            </p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <h3>Laptop Bergaransi</h3>
+              <p>
+                Semua laptop yang Anda beli mendapatkan garansi toko untuk
+                menjamin ketenangan pikiran Anda.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-handshake"></i>
+              </div>
+              <h3>Bisa COD</h3>
+              <p>
+                Bayar langsung di tempat (Cash on Delivery) setelah Anda
+                mengecek sendiri kondisi laptop.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <h3>Kondisi Teruji</h3>
+              <p>
+                Setiap laptop telah melalui proses QC ketat 20 poin inspeksi
+                fungsi hardware & software.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-tags"></i>
+              </div>
+              <h3>Harga Bersahabat</h3>
+              <p>
+                Harga bersaing di pasaran dengan nilai terbaik untuk spesifikasi
+                tinggi yang Anda peroleh.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonial Section -->
+      <section id="testimonials-section" class="testimonials-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <h2 class="section-title">Testimoni Pelanggan</h2>
+            <p class="section-subtitle">
+              Apa kata mereka yang telah membeli laptop di Laptop Second Store
+            </p>
+          </div>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">
+                "Sangat puas beli laptop ThinkPad di sini. Barangnya mulus
+                banget seperti baru, baterainya awet, dan adminnya ramah banget
+                ngejelasin spesifikasinya. Recommended seller!"
+              </p>
+              <div class="testimonial-user">
+                <div class="user-avatar">
+                  <img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
+                    alt="Avatar Pelanggan 1"
+                  />
+                </div>
+                <div class="user-info">
+                  <h4>Rian Hidayat</h4>
+                  <span>Karyawan Swasta</span>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">
+                "Sebagai mahasiswa arsitektur, butuh laptop spek tinggi tapi
+                budget terbatas. Dapat Asus ROG di sini dengan harga miring,
+                masih lancar buat rendering 3D. Mantap pokoknya!"
+              </p>
+              <div class="testimonial-user">
+                <div class="user-avatar">
+                  <img
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
+                    alt="Avatar Pelanggan 2"
+                  />
+                </div>
+                <div class="user-info">
+                  <h4>Siti Rahma</h4>
+                  <span>Mahasiswi</span>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+              <p class="testimonial-text">
+                "Pelayanannya cepat. COD di minimarket dekat rumah, bisa cek
+                barang sepuasnya sebelum bayar. Laptop Asus Zenbook-nya mulus,
+                lecet pemakaian wajar. Top markotop."
+              </p>
+              <div class="testimonial-user">
+                <div class="user-avatar">
+                  <img
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
+                    alt="Avatar Pelanggan 3"
+                  />
+                </div>
+                <div class="user-info">
+                  <h4>Budi Santoso</h4>
+                  <span>Freelancer Designer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Detail Product Modal -->
+    <div id="detail-modal" class="modal-overlay">
+      <div class="modal-box">
+        <button
+          class="modal-close-btn"
+          id="modal-close"
+          aria-label="Tutup Detail Modal"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-body">
+          <div class="modal-gallery">
+            <div class="modal-slider-container">
+              <div class="modal-slides" id="modal-slider-track">
+                <!-- Dynamic images via JS -->
+              </div>
+              <button class="modal-slider-btn prev" id="modal-prev-btn">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button class="modal-slider-btn next" id="modal-next-btn">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <div class="modal-slider-dots" id="modal-slider-dots">
+                <!-- Dynamic dots via JS -->
+              </div>
+            </div>
+          </div>
+          <div class="modal-info">
+            <div class="modal-header-info">
+              <span class="modal-badge" id="modal-badge-status">NEGO</span>
+              <h2 class="modal-title" id="modal-product-name">Laptop Name</h2>
+            </div>
+
+            <div class="modal-price-box">
+              <span class="price-old" id="modal-price-old">Rp 6.500.000</span>
+              <span class="price-new" id="modal-price-new">Rp 5.200.000</span>
+            </div>
+
+            <div class="modal-description-section">
+              <h3>Kondisi & Pemakaian</h3>
+              <p class="modal-condition-info">
+                <strong>Kondisi:</strong>
+                <span id="modal-condition">Sangat Baik (95%)</span><br />
+                <strong>Lama Pemakaian:</strong>
+                <span id="modal-age">1 Tahun</span>
+              </p>
+              <h3>Deskripsi Lengkap</h3>
+              <p id="modal-description">
+                Detail deskripsi laptop akan tampil di sini...
+              </p>
+            </div>
+
+            <div class="modal-specs-section">
+              <h3>Spesifikasi Lengkap</h3>
+              <ul class="specs-list">
+                <li>
+                  <i class="fa-solid fa-microchip"></i>
+                  <strong>Processor:</strong> <span id="modal-spec-cpu">-</span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-memory"></i> <strong>RAM:</strong>
+                  <span id="modal-spec-ram">-</span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-hard-drive"></i>
+                  <strong>Storage:</strong>
+                  <span id="modal-spec-storage">-</span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-tv"></i> <strong>VGA:</strong>
+                  <span id="modal-spec-vga">-</span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-display"></i> <strong>Layar:</strong>
+                  <span id="modal-spec-screen">-</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="modal-actions">
+              <a
+                href="#"
+                target="_blank"
+                class="btn btn-facebook btn-block"
+                id="modal-fb-btn"
+              >
+                <i class="fab fa-facebook-f"></i> Lihat Detail di Facebook
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                class="btn btn-whatsapp btn-block"
+                id="modal-wa-btn"
+              >
+                <i class="fab fa-whatsapp"></i> Hubungi via WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-container">
+        <div class="footer-col brand-col">
+          <a href="#" class="footer-logo">
+            Laptop<span class="accent">Second</span><span class="dot">.</span>
+          </a>
+          <p class="footer-description">
+            Toko spesialis laptop second berkualitas tinggi. Kami menawarkan
+            produk teruji, bergaransi 1 bulan, dengan pelayanan terbaik bagi
+            seluruh pelanggan kami.
+          </p>
+          <div class="social-links">
+            <a
+              href="https://wa.me/6281358124491"
+              target="_blank"
+              class="social-icon wa"
+              aria-label="Hubungi WhatsApp"
+              ><i class="fab fa-whatsapp"></i
+            ></a>
+            <a
+              href="https://www.facebook.com/marketplace/profile/100088730553217/?ref=permalink&mibextid=dXMIcH"
+              target="_blank"
+              class="social-icon fb"
+              aria-label="Kunjungi Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a
+              href="https://www.instagram.com/lukky.74?utm_source=qr&igsh=NnFjajAzMTRsdzhv"
+              target="_blank"
+              class="social-icon ig"
+              aria-label="Kunjungi Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+
+        <div class="footer-col links-col">
+          <h3>Navigasi Cepat</h3>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#gallery-hero">Galeri Showcase</a></li>
+            <li><a href="#products-section">Produk Kami</a></li>
+            <li><a href="#features-section">Keunggulan Toko</a></li>
+            <li><a href="#testimonials-section">Testimoni Pelanggan</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col contact-col">
+          <h3>Hubungi & Alamat</h3>
+          <ul class="contact-info">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span
+                >Ds. Sendangrejo, Kec. Parengan, Kab. Tuban, Prov. Jawa Timur,
+                62366, Indonesia</span
+              >
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+62 813-5812-4491</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>info@laptopsecondstore.com</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>Setiap Hari: 09:00 - 21:00 WIB</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container footer-bottom-container">
+          <p>&copy; 2026 Laptop Second Store. All Rights Reserved.</p>
+          <p>
+            Designed with <i class="fa-solid fa-heart accent"></i> for Laptop
+            Second Store
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
